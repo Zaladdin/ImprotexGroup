@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improtex Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C1622;
+    --steel:#132339;
+    --steel-2:#1D3049;
+    --steel-3:#25405E;
+    --haze:#8A99AC;
+    --haze-2:#B4C0CE;
+    --paper:#EEF1F5;
+    --paper-2:#E3E8EF;
+    --amber:#E08A2B;
+    --amber-soft:#F0A94E;
+    --line-d:rgba(255,255,255,.11);
+    --line-l:#D3DBE4;
+    --card-l:#FFFFFF;
+    --font-d:'Archivo',system-ui,-apple-system,sans-serif;
+    --font-b:'Inter',system-ui,-apple-system,sans-serif;
+    --font-m:'IBM Plex Mono',ui-monospace,monospace;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-b);
+    background:var(--ink);
+    color:#0C1622;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+  /* mono label / eyebrow */
+  .mono{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(12,22,34,.82);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line-d);
+  }
+  .nav{display:flex;align-items:center;gap:32px;height:70px}
+  .brand{display:flex;align-items:baseline;gap:8px;color:#fff;font-family:var(--font-d);font-weight:900;letter-spacing:.02em}
+  .brand .b1{font-size:20px}
+  .brand .b2{font-family:var(--font-m);font-weight:500;font-size:11px;letter-spacing:.22em;color:var(--amber);text-transform:uppercase;transform:translateY(-1px)}
+  .nav-links{display:flex;gap:26px;margin-left:auto}
+  .nav-links a{color:var(--haze-2);font-size:14px;font-weight:500;padding:6px 0;position:relative;transition:color .2s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--amber);transition:width .25s}
+  .nav-links a:hover{color:#fff}
+  .nav-links a:hover::after{width:100%}
+  .lang{display:flex;gap:2px;align-items:center;font-family:var(--font-m);font-size:12px}
+  .lang button{
+    background:none;border:0;color:var(--haze);cursor:pointer;
+    padding:5px 7px;font-family:var(--font-m);font-size:12px;letter-spacing:.06em;
+    border-radius:3px;transition:color .2s,background .2s;text-transform:uppercase;
+  }
+  .lang button:hover{color:#fff}
+  .lang button[aria-pressed="true"]{color:var(--ink);background:var(--amber);font-weight:600}
+  .lang span{color:var(--line-d);color:rgba(255,255,255,.25)}
+  .burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px;padding:8px;margin-left:auto}
+  .burger i{width:22px;height:2px;background:#fff;display:block}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(120% 90% at 82% -10%, rgba(224,138,43,.16), transparent 55%),
+      linear-gradient(180deg,var(--steel) 0%, var(--ink) 100%);
+    color:#fff;
+    padding:88px 0 0;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 70%);
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 70%);
+    opacity:.55;
+  }
+  .hero .wrap{position:relative}
+  .hero-kick{color:var(--amber);margin-bottom:26px;display:flex;align-items:center;gap:12px}
+  .hero-kick::before{content:"";width:34px;height:1.5px;background:var(--amber);display:inline-block}
+  .hero h1{
+    font-family:var(--font-d);font-weight:900;
+    font-size:clamp(2.6rem,7vw,5.6rem);
+    line-height:.98;letter-spacing:-.02em;
+    max-width:16ch;
+  }
+  .hero h1 .accent{color:var(--amber)}
+  .hero-lead{
+    margin-top:26px;max-width:52ch;
+    font-size:clamp(1rem,1.6vw,1.22rem);color:var(--haze-2);
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .btn{
+    font-family:var(--font-b);font-weight:600;font-size:15px;
+    padding:14px 26px;border-radius:2px;cursor:pointer;transition:transform .15s,background .2s,color .2s;
+    display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--amber);color:var(--ink)}
+  .btn-primary:hover{background:var(--amber-soft)}
+  .btn-ghost{border-color:var(--line-d);color:#fff}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.05)}
+  .btn .arw{transition:transform .2s}
+  .btn:hover .arw{transform:translateX(4px)}
+
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    margin-top:70px;border-top:1px solid var(--line-d);
+  }
+  .stat{padding:24px 24px 30px;border-right:1px solid var(--line-d)}
+  .stat:last-child{border-right:0}
+  .stat .num{font-family:var(--font-d);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1;color:#fff}
+  .stat .lbl{color:var(--haze);margin-top:8px}
+
+  /* brand ticker */
+  .ticker{
+    border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);
+    background:var(--ink);overflow:hidden;white-space:nowrap;
+  }
+  .ticker-track{display:inline-flex;gap:56px;padding:16px 0;animation:scroll 34s linear infinite;will-change:transform}
+  .ticker-track span{font-family:var(--font-m);font-size:13px;letter-spacing:.12em;color:var(--haze);text-transform:uppercase}
+  .ticker-track span b{color:var(--haze-2);font-weight:500}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+
+  /* ===== generic section ===== */
+  section{padding:96px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
+  .sec-head .eyebrow{color:var(--amber);margin-bottom:14px}
+  .sec-head h2{font-family:var(--font-d);font-weight:800;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.02;letter-spacing:-.015em}
+  .sec-head p{color:#5A6472;max-width:40ch;font-size:15px}
+
+  .on-dark{background:var(--ink);color:#fff}
+  .on-dark .sec-head h2{color:#fff}
+  .on-dark .sec-head p{color:var(--haze-2)}
+  .on-light{background:var(--paper);color:#0C1622}
+
+  /* ===== Register (directions) ===== */
+  .register{border-top:1px solid var(--line-d)}
+  .reg-row{
+    display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;
+    padding:26px 8px;border-bottom:1px solid var(--line-d);
+    position:relative;transition:padding-left .25s,background .25s;cursor:pointer;
+  }
+  .reg-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amber);transition:width .25s}
+  .reg-row:hover{padding-left:24px;background:rgba(255,255,255,.02)}
+  .reg-row:hover::before{width:3px}
+  .reg-num{font-family:var(--font-m);font-size:13px;color:var(--amber)}
+  .reg-name{font-family:var(--font-d);font-weight:700;font-size:clamp(1.15rem,2.2vw,1.5rem);color:#fff}
+  .reg-desc{color:var(--haze);font-size:14px;margin-top:3px;max-width:60ch}
+  .reg-arw{color:var(--haze);font-size:20px;transition:transform .25s,color .25s}
+  .reg-row:hover .reg-arw{transform:translateX(6px);color:var(--amber)}
+
+  /* ===== Companies ===== */
+  .co-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l)}
+  .co{background:var(--card-l);padding:30px 28px 26px;display:flex;flex-direction:column;min-height:230px;transition:transform .2s,box-shadow .2s;position:relative}
+  .co:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(12,22,34,.5);z-index:2}
+  .co-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+  .co-name{font-family:var(--font-d);font-weight:800;font-size:1.28rem;letter-spacing:-.01em;color:var(--ink)}
+  .co-year{font-family:var(--font-m);font-size:12px;color:var(--amber)}
+  .co-brands{color:#5A6472;font-size:14px;flex:1}
+  .co-link{margin-top:18px;font-family:var(--font-m);font-size:12px;letter-spacing:.06em;color:var(--ink);display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;font-weight:500}
+  .co-link .arw{transition:transform .2s;color:var(--amber)}
+  .co:hover .co-link .arw{transform:translateX(4px)}
+  .co.soon{background:var(--paper-2)}
+  .co.soon .co-link{color:var(--haze);pointer-events:none}
+  .co.soon .co-year{color:#5A6472}
+
+  /* ===== Production feature ===== */
+  .prod{background:linear-gradient(180deg,var(--steel) 0%,var(--ink) 100%);color:#fff;position:relative;overflow:hidden}
+  .prod::after{content:"";position:absolute;right:-8%;top:-30%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(224,138,43,.14),transparent 62%)}
+  .prod .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
+  .prod h2{font-family:var(--font-d);font-weight:800;font-size:clamp(2rem,4vw,3.2rem);line-height:1.02;letter-spacing:-.02em;margin:16px 0 20px}
+  .prod h2 .accent{color:var(--amber)}
+  .prod p{color:var(--haze-2);font-size:16px;max-width:46ch}
+  .prod .facts{margin-top:32px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line-d)}
+  .prod .fact{padding:16px 0;border-bottom:1px solid var(--line-d);display:flex;gap:18px;align-items:baseline}
+  .prod .fact .k{font-family:var(--font-m);font-size:12px;color:var(--amber);min-width:52px}
+  .prod .fact .v{color:#fff;font-size:15px}
+  .prod-aside{border:1px solid var(--line-d);padding:34px;background:rgba(255,255,255,.02)}
+  .prod-aside .tag{color:var(--amber);margin-bottom:18px}
+  .prod-aside h3{font-family:var(--font-d);font-weight:800;font-size:1.5rem;margin-bottom:10px}
+  .prod-aside p{font-size:14.5px;color:var(--haze-2)}
+  .revival{margin-top:22px;display:flex;gap:10px}
+  .chip{font-family:var(--font-m);font-size:12px;letter-spacing:.05em;border:1px solid var(--line-d);padding:8px 12px;color:var(--haze-2)}
+
+  /* ===== Brands wall ===== */
+  .brands-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l)}
+  .brand-cell{background:#fff;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:15px;letter-spacing:.02em;color:#3B4756;transition:color .2s,background .2s}
+  .brand-cell:hover{color:var(--ink);background:var(--paper)}
+
+  /* ===== News ===== */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .news{background:#fff;border:1px solid var(--line-l);padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .news:hover{border-color:var(--amber);transform:translateY(-3px)}
+  .news .date{font-family:var(--font-m);font-size:12px;color:var(--amber);margin-bottom:14px}
+  .news h4{font-family:var(--font-d);font-weight:700;font-size:1.14rem;line-height:1.25;color:var(--ink);margin-bottom:10px}
+  .news .cat{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5A6472;margin-top:auto;padding-top:16px}
+
+  /* ===== CTA band ===== */
+  .cta-band{background:var(--amber);color:var(--ink)}
+  .cta-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .cta-band h2{font-family:var(--font-d);font-weight:900;font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.015em;max-width:20ch}
+  .cta-band .btn-dark{background:var(--ink);color:#fff}
+  .cta-band .btn-dark:hover{background:var(--steel)}
+
+  /* ===== Footer ===== */
+  footer{background:var(--ink);color:var(--haze-2);padding:72px 0 34px;border-top:1px solid var(--line-d)}
+  .foot-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px;padding-bottom:44px;border-bottom:1px solid var(--line-d)}
+  .foot-brand .brand{margin-bottom:18px}
+  .foot-brand p{font-size:14px;color:var(--haze);max-width:34ch}
+  .foot-col h5{font-family:var(--font-m);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+  .foot-col a,.foot-col p{display:block;font-size:14px;color:var(--haze-2);margin-bottom:9px;transition:color .2s}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:28px;flex-wrap:wrap}
+  .foot-bottom p{font-size:13px;color:var(--haze)}
+  .foot-bottom .mono{color:var(--haze)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== Responsive ===== */
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .burger{display:flex}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .co-grid{grid-template-columns:1fr 1fr}
+    .prod .grid2{grid-template-columns:1fr;gap:36px}
+    .brands-wall{grid-template-columns:repeat(3,1fr)}
+    .news-grid{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}
+    section{padding:66px 0}
+    .hero{padding-top:60px}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .co-grid{grid-template-columns:1fr}
+    .brands-wall{grid-template-columns:repeat(2,1fr)}
+    .foot-top{grid-template-columns:1fr}
+    .reg-row{grid-template-columns:44px 1fr 24px;gap:12px}
+    .sec-head{flex-direction:column;align-items:flex-start}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Improtex Group">
+      <span class="b1">IMPROTEX</span><span class="b2">Group</span>
+    </a>
+    <nav class="nav-links" aria-label="Əsas menyu">
+      <a href="#" data-i18n="nav_about">Haqqımızda</a>
+      <a href="#directions" data-i18n="nav_activity">Fəaliyyət</a>
+      <a href="#companies" data-i18n="nav_companies">Şirkətlər</a>
+      <a href="#production" data-i18n="nav_production">İstehsal</a>
+      <a href="#" data-i18n="nav_career">Karyera</a>
+      <a href="#contact" data-i18n="nav_contact">Əlaqə</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button data-lang="az" aria-pressed="true">AZ</button><span>/</span>
+      <button data-lang="en" aria-pressed="false">EN</button><span>/</span>
+      <button data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <button class="burger" aria-label="Menyu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="mono hero-kick"><span data-i18n="hero_kick">Sənaye qrupu — Bakı, Azərbaycan / Est. 1991</span></div>
+    <h1><span data-i18n="hero_h1a">İrəli addımlar,</span><br><span class="accent" data-i18n="hero_h1b">güclü həllər.</span></h1>
+    <p class="hero-lead" data-i18n="hero_lead">1991-ci ildən Azərbaycanın qeyri-neft sənayesini formalaşdıran özəl qrup. Beş istiqamət, bir standart — dünya brendləri ilə çiyin-çiyinə.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#directions"><span data-i18n="hero_cta1">Fəaliyyət sahələri</span> <span class="arw">→</span></a>
+      <a class="btn btn-ghost" href="#companies"><span data-i18n="hero_cta2">Qrup şirkətləri</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">1991</div><div class="mono lbl" data-i18n="stat1">Təsis ili</div></div>
+      <div class="stat"><div class="num">5</div><div class="mono lbl" data-i18n="stat2">Şirkət</div></div>
+      <div class="stat"><div class="num">8</div><div class="mono lbl" data-i18n="stat3">İstiqamət</div></div>
+      <div class="stat"><div class="num">15+</div><div class="mono lbl" data-i18n="stat4">Dünya brendi</div></div>
+    </div>
+  </div>
+  <div class="ticker" style="margin-top:70px">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+</section>
+
+<!-- DIRECTIONS / REGISTER -->
+<section class="on-dark" id="directions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="mono eyebrow" data-i18n="dir_eyebrow">01 — Fəaliyyət istiqamətləri</div>
+        <h2 data-i18n="dir_title">Bir qrup, səkkiz istiqamət</h2>
+      </div>
+      <p data-i18n="dir_sub">Konkret həll axtarırsınız? İstiqaməti seçin — sizi müvafiq şirkətə yönləndirək.</p>
+    </div>
+    <div class="register reveal">
+      <a class="reg-row" href="#"><div class="reg-num">01</div><div><div class="reg-name" data-i18n="d1n">Avtomobil</div><div class="reg-desc" data-i18n="d1d">BMW, Rolls-Royce, MINI, Yamaha — premium seqment.</div></div><div class="reg-arw">→</div></a>
+      <a class="reg-row" href="#"><div class="reg-num">02</div><div><div class="reg-name" data-i18n="d2n">Kənd təsərrüfatı</div><div class="reg-desc" data-i18n="d2d">Massey Ferguson və AGCO texnikası, dövlət lizinqi.</div></div><div class="reg-arw">→</div></a>
+      <a class="reg-row" href="#"><div class="reg-num">03</div><div><div class="reg-name" data-i18n="d3n">Tikinti və mədən</div><div class="reg-desc" data-i18n="d3d">Bobcat, Sumitomo — tikinti və hasilat texnikası.</div></div><div class="reg-arw">→</div></a>
+      <a class="reg-row" href="#"><div class="reg-num">04</div><div><div class="reg-name" data-i18n="d4n">Logistika</div><div class="reg-desc" data-i18n="d4d">MAN yük maşınları və kommersiya nəqliyyatı.</div></div><div class="reg-arw">→</div></a>
+      <a class="reg-row" href="#"><div class="reg-num">05</div><div><div class="reg-name" data-i18n="d5n">Yanğınsöndürən və təmizlik texnikası</div><div class="reg-desc" data-i18n="d5d">Rosenbauer, FAUN, Doppstadt — kommunal həllər.</div></div><div class="reg-arw">→</div></a>
+      <a class="reg-row" href="#"><div class="reg-num">06</div><div><div class="reg-name" data-i18n="d6n">Xüsusi təyinatlı texnika</div><div class="reg-desc" data-i18n="d6d">Minatəmizləmə və müdafiə təyinatlı istehsal.</div></div><div class="reg-arw">→</div></a>
+      <a class="reg-row" href="#"><div class="reg-num">07</div><div><div class="reg-name" data-i18n="d7n">İstehsal</div><div class="reg-desc" data-i18n="d7d">Metal konstruksiyalar və yük maşını üst qurğuları.</div></div><div class="reg-arw">→</div></a>
+      <a class="reg-row" href="#"><div class="reg-num">08</div><div><div class="reg-name" data-i18n="d8n">Servis</div><div class="reg-desc" data-i18n="d8d">Mobil 24/7 servis və orijinal ehtiyat hissələri.</div></div><div class="reg-arw">→</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section class="on-light" id="companies">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="mono eyebrow" data-i18n="co_eyebrow">02 — Qrup şirkətləri</div>
+        <h2 data-i18n="co_title">Holdinqin strukturu</h2>
+      </div>
+      <p data-i18n="co_sub">Beş müstəqil şirkət, ümumi standart. Hər biri öz sahəsinin lideri.</p>
+    </div>
+    <div class="co-grid reveal">
+      <div class="co">
+        <div class="co-top"><span class="co-name">Improtex Motors</span><span class="co-year">1998</span></div>
+        <div class="co-brands" data-i18n="co1">BMW, BMW Motorrad, MINI, Rolls-Royce, Yamaha üzrə rəsmi idxalçı.</div>
+        <a class="co-link" href="https://www.improtexmotors.com/" target="_blank" rel="noopener"><span data-i18n="visit">Sayta keç</span> <span class="arw">↗</span></a>
+      </div>
+      <div class="co">
+        <div class="co-top"><span class="co-name">Improtex Trucks &amp; Buses</span><span class="co-year">2005</span></div>
+        <div class="co-brands" data-i18n="co2">MAN-ın yeganə rəsmi distribyutoru; Bobcat, Sumitomo və s.</div>
+        <a class="co-link" href="https://itb.az/" target="_blank" rel="noopener"><span data-i18n="visit">Sayta keç</span> <span class="arw">↗</span></a>
+      </div>
+      <div class="co">
+        <div class="co-top"><span class="co-name">Improtex Industries</span><span class="co-year">2013</span></div>
+        <div class="co-brands" data-i18n="co3">Metal konstruksiya zavodu; Revival minatəmizləmə xətti.</div>
+        <a class="co-link" href="https://www.improtex-industries.az/" target="_blank" rel="noopener"><span data-i18n="visit">Sayta keç</span> <span class="arw">↗</span></a>
+      </div>
+      <div class="co">
+        <div class="co-top"><span class="co-name">Imagro</span><span class="co-year">2019</span></div>
+        <div class="co-brands" data-i18n="co4">AGCO / Massey Ferguson üzrə rəsmi distribyutor.</div>
+        <a class="co-link" href="https://imagro.az/" target="_blank" rel="noopener"><span data-i18n="visit">Sayta keç</span> <span class="arw">↗</span></a>
+      </div>
+      <div class="co">
+        <div class="co-top"><span class="co-name">Improtex Central Asia</span><span class="co-year">2025</span></div>
+        <div class="co-brands" data-i18n="co5">Mərkəzi Asiya üzrə regional genişlənmə.</div>
+        <a class="co-link" href="#"><span data-i18n="visit">Sayta keç</span> <span class="arw">↗</span></a>
+      </div>
+      <div class="co soon">
+        <div class="co-top"><span class="co-name" data-i18n="co6n">Qrup miqyası</span><span class="co-year">—</span></div>
+        <div class="co-brands" data-i18n="co6">30 ildən artıq təcrübə, minlərlə müştəri, ölkə üzrə servis şəbəkəsi.</div>
+        <span class="co-link" data-i18n="co6l">Made in Azerbaijan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTION -->
+<section class="prod" id="production">
+  <div class="wrap grid2">
+    <div class="reveal">
+      <div class="mono" style="color:var(--amber)" data-i18n="prod_eyebrow">03 — İstehsal</div>
+      <h2 data-i18n="prod_title">Yüksək texnologiya, <span class="accent">Made in Azerbaijan</span></h2>
+      <p data-i18n="prod_lead">2013-cü ildən fəaliyyət göstərən zavodumuz Qafqaz regionunda metal konstruksiyalar, yük maşını üst qurğuları və kənd təsərrüfatı qoşquları istehsal edir.</p>
+      <div class="facts">
+        <div class="fact"><span class="k">2013</span><span class="v" data-i18n="pf1">Zavodun fəaliyyətə başlaması</span></div>
+        <div class="fact"><span class="k">Hardox</span><span class="v" data-i18n="pf2">Yüksək möhkəmlikli polad tərəfdaşlığı</span></div>
+        <div class="fact"><span class="k">ADEX</span><span class="v" data-i18n="pf3">Müdafiə sənayesi sərgisinin iştirakçısı</span></div>
+      </div>
+    </div>
+    <aside class="prod-aside reveal">
+      <div class="mono tag" data-i18n="rev_tag">Xüsusi layihə</div>
+      <h3 data-i18n="rev_title">Revival minatəmizləmə xətti</h3>
+      <p data-i18n="rev_text">İşğaldan azad olunmuş ərazilərin minalardan təmizlənməsi missiyası üçün istehsal olunan tank və piyada əleyhinə qurğular.</p>
+      <div class="revival">
+        <span class="chip">Revival-T</span>
+        <span class="chip">Revival-P</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="on-light">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="mono eyebrow" data-i18n="br_eyebrow">04 — Tərəfdaşlar</div>
+        <h2 data-i18n="br_title">Dünya brendləri ilə</h2>
+      </div>
+      <p data-i18n="br_sub">Onilliklər boyu qurulmuş etibar — sənayenin qlobal liderləri ilə rəsmi tərəfdaşlıq.</p>
+    </div>
+    <div class="brands-wall reveal">
+      <div class="brand-cell">BMW</div>
+      <div class="brand-cell">ROLLS-ROYCE</div>
+      <div class="brand-cell">MAN</div>
+      <div class="brand-cell">MASSEY FERGUSON</div>
+      <div class="brand-cell">BOBCAT</div>
+      <div class="brand-cell">HARDOX</div>
+      <div class="brand-cell">MINI</div>
+      <div class="brand-cell">YAMAHA</div>
+      <div class="brand-cell">SUMITOMO</div>
+      <div class="brand-cell">ROSENBAUER</div>
+      <div class="brand-cell">DOPPSTADT</div>
+      <div class="brand-cell">AGCO</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="on-light" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="mono eyebrow" data-i18n="nw_eyebrow">05 — Media</div>
+        <h2 data-i18n="nw_title">Son xəbərlər</h2>
+      </div>
+    </div>
+    <div class="news-grid reveal">
+      <a class="news" href="#">
+        <div class="date">12.06.2026</div>
+        <h4 data-i18n="nw1">Yeni nəsil MAN TGX Azərbaycan bazarında təqdim olundu</h4>
+        <div class="cat" data-i18n="nw1c">Trucks &amp; Buses</div>
+      </a>
+      <a class="news" href="#">
+        <div class="date">28.05.2026</div>
+        <h4 data-i18n="nw2">Massey Ferguson lizinq şərtləri fermerlər üçün yeniləndi</h4>
+        <div class="cat" data-i18n="nw2c">Imagro</div>
+      </a>
+      <a class="news" href="#">
+        <div class="date">15.05.2026</div>
+        <h4 data-i18n="nw3">Improtex Industries ADEX müdafiə sərgisində iştirak etdi</h4>
+        <div class="cat" data-i18n="nw3c">Industries</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contact" style="padding:64px 0">
+  <div class="wrap">
+    <h2 data-i18n="cta_title">Sizi eşitmək hər zaman xoşdur.</h2>
+    <a class="btn btn-dark" href="#"><span data-i18n="cta_btn">Bizimlə əlaqə</span> <span class="arw">→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#"><span class="b1">IMPROTEX</span><span class="b2">Group</span></a>
+        <p data-i18n="foot_about">Azərbaycanın köklü özəl sənaye qruplarından biri. Salyan şossesi 15-ci km, Bakı, AZ1063.</p>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="foot_c1">Şirkətlər</h5>
+        <a href="https://www.improtexmotors.com/" target="_blank" rel="noopener">Improtex Motors</a>
+        <a href="https://itb.az/" target="_blank" rel="noopener">Trucks &amp; Buses</a>
+        <a href="https://www.improtex-industries.az/" target="_blank" rel="noopener">Industries</a>
+        <a href="https://imagro.az/" target="_blank" rel="noopener">Imagro</a>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="foot_c2">Naviqasiya</h5>
+        <a href="#" data-i18n="nav_about">Haqqımızda</a>
+        <a href="#directions" data-i18n="nav_activity">Fəaliyyət</a>
+        <a href="#production" data-i18n="nav_production">İstehsal</a>
+        <a href="#" data-i18n="nav_career">Karyera</a>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="foot_c3">Əlaqə</h5>
+        <p>+994 12 526 02 00</p>
+        <p>*0200</p>
+        <a href="mailto:info@improtex.az">info@improtex.az</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p data-i18n="foot_rights">© 2026 Improtex Group. Bütün hüquqlar qorunur.</p>
+      <p class="mono">Made in Azerbaijan</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  az:{
+    nav_about:"Haqqımızda",nav_activity:"Fəaliyyət",nav_companies:"Şirkətlər",nav_production:"İstehsal",nav_career:"Karyera",nav_contact:"Əlaqə",
+    hero_kick:"Sənaye qrupu — Bakı, Azərbaycan / Est. 1991",
+    hero_h1a:"İrəli addımlar,",hero_h1b:"güclü həllər.",
+    hero_lead:"1991-ci ildən Azərbaycanın qeyri-neft sənayesini formalaşdıran özəl qrup. Beş istiqamət, bir standart — dünya brendləri ilə çiyin-çiyinə.",
+    hero_cta1:"Fəaliyyət sahələri",hero_cta2:"Qrup şirkətləri",
+    stat1:"Təsis ili",stat2:"Şirkət",stat3:"İstiqamət",stat4:"Dünya brendi",
+    dir_eyebrow:"01 — Fəaliyyət istiqamətləri",dir_title:"Bir qrup, səkkiz istiqamət",dir_sub:"Konkret həll axtarırsınız? İstiqaməti seçin — sizi müvafiq şirkətə yönləndirək.",
+    d1n:"Avtomobil",d1d:"BMW, Rolls-Royce, MINI, Yamaha — premium seqment.",
+    d2n:"Kənd təsərrüfatı",d2d:"Massey Ferguson və AGCO texnikası, dövlət lizinqi.",
+    d3n:"Tikinti və mədən",d3d:"Bobcat, Sumitomo — tikinti və hasilat texnikası.",
+    d4n:"Logistika",d4d:"MAN yük maşınları və kommersiya nəqliyyatı.",
+    d5n:"Yanğınsöndürən və təmizlik texnikası",d5d:"Rosenbauer, FAUN, Doppstadt — kommunal həllər.",
+    d6n:"Xüsusi təyinatlı texnika",d6d:"Minatəmizləmə və müdafiə təyinatlı istehsal.",
+    d7n:"İstehsal",d7d:"Metal konstruksiyalar və yük maşını üst qurğuları.",
+    d8n:"Servis",d8d:"Mobil 24/7 servis və orijinal ehtiyat hissələri.",
+    co_eyebrow:"02 — Qrup şirkətləri",co_title:"Holdinqin strukturu",co_sub:"Beş müstəqil şirkət, ümumi standart. Hər biri öz sahəsinin lideri.",
+    co1:"BMW, BMW Motorrad, MINI, Rolls-Royce, Yamaha üzrə rəsmi idxalçı.",
+    co2:"MAN-ın yeganə rəsmi distribyutoru; Bobcat, Sumitomo və s.",
+    co3:"Metal konstruksiya zavodu; Revival minatəmizləmə xətti.",
+    co4:"AGCO / Massey Ferguson üzrə rəsmi distribyutor.",
+    co5:"Mərkəzi Asiya üzrə regional genişlənmə.",
+    co6n:"Qrup miqyası",co6:"30 ildən artıq təcrübə, minlərlə müştəri, ölkə üzrə servis şəbəkəsi.",co6l:"Made in Azerbaijan",
+    visit:"Sayta keç",
+    prod_eyebrow:"03 — İstehsal",prod_title:"Yüksək texnologiya, Made in Azerbaijan",
+    prod_lead:"2013-cü ildən fəaliyyət göstərən zavodumuz Qafqaz regionunda metal konstruksiyalar, yük maşını üst qurğuları və kənd təsərrüfatı qoşquları istehsal edir.",
+    pf1:"Zavodun fəaliyyətə başlaması",pf2:"Yüksək möhkəmlikli polad tərəfdaşlığı",pf3:"Müdafiə sənayesi sərgisinin iştirakçısı",
+    rev_tag:"Xüsusi layihə",rev_title:"Revival minatəmizləmə xətti",rev_text:"İşğaldan azad olunmuş ərazilərin minalardan təmizlənməsi missiyası üçün istehsal olunan tank və piyada əleyhinə qurğular.",
+    br_eyebrow:"04 — Tərəfdaşlar",br_title:"Dünya brendləri ilə",br_sub:"Onilliklər boyu qurulmuş etibar — sənayenin qlobal liderləri ilə rəsmi tərəfdaşlıq.",
+    nw_eyebrow:"05 — Media",nw_title:"Son xəbərlər",
+    nw1:"Yeni nəsil MAN TGX Azərbaycan bazarında təqdim olundu",nw1c:"Trucks & Buses",
+    nw2:"Massey Ferguson lizinq şərtləri fermerlər üçün yeniləndi",nw2c:"Imagro",
+    nw3:"Improtex Industries ADEX müdafiə sərgisində iştirak etdi",nw3c:"Industries",
+    cta_title:"Sizi eşitmək hər zaman xoşdur.",cta_btn:"Bizimlə əlaqə",
+    foot_about:"Azərbaycanın köklü özəl sənaye qruplarından biri. Salyan şossesi 15-ci km, Bakı, AZ1063.",
+    foot_c1:"Şirkətlər",foot_c2:"Naviqasiya",foot_c3:"Əlaqə",foot_rights:"© 2026 Improtex Group. Bütün hüquqlar qorunur."
+  },
+  en:{
+    nav_about:"About",nav_activity:"Activities",nav_companies:"Companies",nav_production:"Manufacturing",nav_career:"Careers",nav_contact:"Contact",
+    hero_kick:"Industrial group — Baku, Azerbaijan / Est. 1991",
+    hero_h1a:"Steps forward,",hero_h1b:"strong solutions.",
+    hero_lead:"A private group shaping Azerbaijan's non-oil industry since 1991. Five directions, one standard — shoulder to shoulder with the world's leading brands.",
+    hero_cta1:"Our activities",hero_cta2:"Group companies",
+    stat1:"Founded",stat2:"Companies",stat3:"Directions",stat4:"Global brands",
+    dir_eyebrow:"01 — Areas of activity",dir_title:"One group, eight directions",dir_sub:"Looking for a specific solution? Pick a direction — we'll route you to the right company.",
+    d1n:"Automobiles",d1d:"BMW, Rolls-Royce, MINI, Yamaha — the premium segment.",
+    d2n:"Agriculture",d2d:"Massey Ferguson and AGCO machinery, state leasing.",
+    d3n:"Construction & mining",d3d:"Bobcat, Sumitomo — construction and extraction equipment.",
+    d4n:"Logistics",d4d:"MAN trucks and commercial transport.",
+    d5n:"Firefighting & cleaning equipment",d5d:"Rosenbauer, FAUN, Doppstadt — municipal solutions.",
+    d6n:"Special-purpose vehicles",d6d:"Mine-clearance and defence manufacturing.",
+    d7n:"Manufacturing",d7d:"Steel structures and truck superstructures.",
+    d8n:"Service",d8d:"Mobile 24/7 service and genuine spare parts.",
+    co_eyebrow:"02 — Group companies",co_title:"Structure of the holding",co_sub:"Five independent companies, one shared standard. Each a leader in its field.",
+    co1:"Official importer of BMW, BMW Motorrad, MINI, Rolls-Royce, Yamaha.",
+    co2:"Sole official distributor of MAN; Bobcat, Sumitomo and more.",
+    co3:"Steel-structure plant; the Revival mine-clearance line.",
+    co4:"Official distributor of AGCO / Massey Ferguson.",
+    co5:"Regional expansion across Central Asia.",
+    co6n:"Group scale",co6:"30+ years of experience, thousands of clients, nationwide service network.",co6l:"Made in Azerbaijan",
+    visit:"Visit site",
+    prod_eyebrow:"03 — Manufacturing",prod_title:"High technology, Made in Azerbaijan",
+    prod_lead:"Operating since 2013, our plant produces steel structures, truck superstructures and agricultural trailers across the Caucasus region.",
+    pf1:"Plant began operations",pf2:"High-strength steel partnership",pf3:"Defence-industry exhibitor",
+    rev_tag:"Special project",rev_title:"Revival mine-clearance line",rev_text:"Anti-tank and anti-personnel units manufactured for the mission of clearing mines from liberated territories.",
+    br_eyebrow:"04 — Partners",br_title:"With the world's brands",br_sub:"Trust built over decades — official partnerships with the global leaders of industry.",
+    nw_eyebrow:"05 — Media",nw_title:"Latest news",
+    nw1:"New-generation MAN TGX launched on the Azerbaijani market",nw1c:"Trucks & Buses",
+    nw2:"Massey Ferguson leasing terms updated for farmers",nw2c:"Imagro",
+    nw3:"Improtex Industries took part in the ADEX defence exhibition",nw3c:"Industries",
+    cta_title:"We're always glad to hear from you.",cta_btn:"Get in touch",
+    foot_about:"One of Azerbaijan's long-standing private industrial groups. 15th km, Salyan Highway, Baku, AZ1063.",
+    foot_c1:"Companies",foot_c2:"Navigation",foot_c3:"Contact",foot_rights:"© 2026 Improtex Group. All rights reserved."
+  },
+  ru:{
+    nav_about:"О группе",nav_activity:"Деятельность",nav_companies:"Компании",nav_production:"Производство",nav_career:"Карьера",nav_contact:"Контакты",
+    hero_kick:"Промышленная группа — Баку, Азербайджан / Est. 1991",
+    hero_h1a:"Шаги вперёд,",hero_h1b:"сильные решения.",
+    hero_lead:"Частная группа, формирующая ненефтяную промышленность Азербайджана с 1991 года. Пять направлений, один стандарт — плечом к плечу с мировыми брендами.",
+    hero_cta1:"Направления",hero_cta2:"Компании группы",
+    stat1:"Год основания",stat2:"Компаний",stat3:"Направлений",stat4:"Мировых брендов",
+    dir_eyebrow:"01 — Направления деятельности",dir_title:"Одна группа, восемь направлений",dir_sub:"Ищете конкретное решение? Выберите направление — направим вас в нужную компанию.",
+    d1n:"Автомобили",d1d:"BMW, Rolls-Royce, MINI, Yamaha — премиум-сегмент.",
+    d2n:"Сельское хозяйство",d2d:"Техника Massey Ferguson и AGCO, гослизинг.",
+    d3n:"Строительство и добыча",d3d:"Bobcat, Sumitomo — строительная и добывающая техника.",
+    d4n:"Логистика",d4d:"Грузовики MAN и коммерческий транспорт.",
+    d5n:"Пожарная и уборочная техника",d5d:"Rosenbauer, FAUN, Doppstadt — коммунальные решения.",
+    d6n:"Спецтехника",d6d:"Производство техники разминирования и оборонного назначения.",
+    d7n:"Производство",d7d:"Металлоконструкции и надстройки для грузовиков.",
+    d8n:"Сервис",d8d:"Мобильный сервис 24/7 и оригинальные запчасти.",
+    co_eyebrow:"02 — Компании группы",co_title:"Структура холдинга",co_sub:"Пять самостоятельных компаний, единый стандарт. Каждая — лидер в своей области.",
+    co1:"Официальный импортёр BMW, BMW Motorrad, MINI, Rolls-Royce, Yamaha.",
+    co2:"Единственный официальный дистрибьютор MAN; Bobcat, Sumitomo и др.",
+    co3:"Завод металлоконструкций; линия разминирования Revival.",
+    co4:"Официальный дистрибьютор AGCO / Massey Ferguson.",
+    co5:"Региональная экспансия в Центральную Азию.",
+    co6n:"Масштаб группы",co6:"Более 30 лет опыта, тысячи клиентов, сервисная сеть по стране.",co6l:"Made in Azerbaijan",
+    visit:"На сайт",
+    prod_eyebrow:"03 — Производство",prod_title:"Высокие технологии, Made in Azerbaijan",
+    prod_lead:"Наш завод, работающий с 2013 года, производит металлоконструкции, надстройки для грузовиков и сельхозприцепы в Кавказском регионе.",
+    pf1:"Запуск завода",pf2:"Партнёрство по высокопрочной стали",pf3:"Участник оборонной выставки",
+    rev_tag:"Специальный проект",rev_title:"Линия разминирования Revival",rev_text:"Противотанковые и противопехотные установки для миссии по разминированию освобождённых территорий.",
+    br_eyebrow:"04 — Партнёры",br_title:"С мировыми брендами",br_sub:"Доверие, выстроенное десятилетиями, — официальное партнёрство с мировыми лидерами индустрии.",
+    nw_eyebrow:"05 — Медиа",nw_title:"Последние новости",
+    nw1:"Новое поколение MAN TGX представлено на рынке Азербайджана",nw1c:"Trucks & Buses",
+    nw2:"Условия лизинга Massey Ferguson обновлены для фермеров",nw2c:"Imagro",
+    nw3:"Improtex Industries принял участие в оборонной выставке ADEX",nw3c:"Industries",
+    cta_title:"Мы всегда рады вас услышать.",cta_btn:"Связаться с нами",
+    foot_about:"Одна из старейших частных промышленных групп Азербайджана. Салянское шоссе, 15-й км, Баку, AZ1063.",
+    foot_c1:"Компании",foot_c2:"Навигация",foot_c3:"Контакты",foot_rights:"© 2026 Improtex Group. Все права защищены."
+  }
+};
+
+const BRANDS = ["BMW","ROLLS-ROYCE","MAN","MASSEY FERGUSON","BOBCAT","HARDOX","MINI","YAMAHA","SUMITOMO","ROSENBAUER","DOPPSTADT","AGCO"];
+const ticker = document.getElementById('ticker');
+function buildTicker(){
+  const label = {az:"RƏSMİ TƏRƏFDAŞLAR",en:"OFFICIAL PARTNERS",ru:"ОФИЦИАЛЬНЫЕ ПАРТНЁРЫ"}[currentLang];
+  let items = "";
+  for(let k=0;k<2;k++){
+    items += `<span><b>${label}</b></span>` + BRANDS.map(b=>`<span>${b}</span>`).join("");
+  }
+  ticker.innerHTML = items;
+}
+
+let currentLang = 'az';
+function setLang(lang){
+  currentLang = lang;
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(dict[k]!==undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll('.lang button').forEach(b=>{
+    b.setAttribute('aria-pressed', String(b.dataset.lang===lang));
+  });
+  buildTicker();
+}
+document.querySelectorAll('.lang button').forEach(b=>{
+  b.addEventListener('click',()=>setLang(b.dataset.lang));
+});
+
+// scroll reveal
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+setLang('az');
+</script>
+</body>
+</html>
